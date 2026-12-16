@@ -220,10 +220,21 @@ public sealed class GameData
         code is >= 16_990_000 and <= 16_999_999 or >= 16_770_000 and <= 16_779_999
         || HealSkills.Contains(code) || HealSkills.Contains(BaseSkill(code));
 
+    /// <summary>
+    /// Party effects in a class's range that every class's player is hit with, so they name no class (after A2Tools,
+    /// GPL-3.0): the Gladiator's Predation (11340027/28/57/58) and the Cleric's Earth's Blessing (174000 27/28/37/38/47/48).
+    /// </summary>
+    public static bool NamesNoClass(int code) => (code / 100) switch
+    {
+        113_400 => code % 100 is 27 or 28 or 57 or 58,
+        174_000 => code % 100 is 27 or 28 or 37 or 38 or 47 or 48,
+        _ => false,
+    };
+
     /// <summary>Class from the skill code prefix (code / 1,000,000). Mob skills (xx00xxxx) map to nothing.</summary>
     public static GameClass ClassFromSkill(int code)
     {
-        if (!IsClassSkill(code) || code / 10_000 % 100 == 0) return GameClass.Unknown;
+        if (!IsClassSkill(code) || code / 10_000 % 100 == 0 || NamesNoClass(code)) return GameClass.Unknown;
         return (code / 1_000_000) switch
         {
             11 => GameClass.Gladiator,

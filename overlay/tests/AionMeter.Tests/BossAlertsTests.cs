@@ -116,3 +116,20 @@ public class BossAlertsTests
             }
     }
 }
+
+/// <summary>Party effects in a class's skill range name no class.</summary>
+public class SharedPartyEffectsTests
+{
+    [Theory]
+    [InlineData(11340027)] [InlineData(11340058)] [InlineData(17400027)] [InlineData(17400048)]
+    public void Shared_effects_name_no_class(int code) =>
+        Assert.Equal(AionMeter.Core.Events.GameClass.Unknown, AionMeter.Core.Game.GameData.ClassFromSkill(code));
+
+    [Fact]
+    public void Own_skills_still_name_the_class()
+    {
+        Assert.Equal(AionMeter.Core.Events.GameClass.Gladiator, AionMeter.Core.Game.GameData.ClassFromSkill(11340010));
+        Assert.Equal(AionMeter.Core.Events.GameClass.Cleric, AionMeter.Core.Game.GameData.ClassFromSkill(17400010));
+        Assert.Equal(AionMeter.Core.Events.GameClass.Brawler, AionMeter.Core.Game.GameData.ClassFromSkill(19010010));
+    }
+}
