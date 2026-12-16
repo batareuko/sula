@@ -385,7 +385,7 @@ public sealed partial class UiText
             [Core.Events.GameClass.Elementalist] = "Заклинатель",
             [Core.Events.GameClass.Cleric] = "Целитель",
             [Core.Events.GameClass.Chanter] = "Чародей",
-            [Core.Events.GameClass.Brawler] = "Боец",
+            [Core.Events.GameClass.Brawler] = "Кулачник",
         },
         FlagNames = new Dictionary<Core.Events.HitFlags, string>
         {
